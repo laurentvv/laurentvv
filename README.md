@@ -1,78 +1,45 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg" />
-  <img alt="laurentvv — Senior Systems &amp; Network Administrator | Cloud &amp; AI Ops" src="assets/header-dark.svg" width="100%" />
-</picture>
+<picture><source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><source media="(min-width: 601px) and (prefers-color-scheme: light)" srcset="assets/header-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/header-mobile-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/header-mobile-light.svg"><img src="assets/header-light.svg" width="100%" alt="laurentvv, senior systems and network administrator. I run production infrastructure, build Rust tools for Windows, and keep AI on local hardware."></picture>
 
-<br />
+## Featured projects
 
-**13+ years** running production Linux/Windows infrastructure, networking, and automation from Grand Est, France.
-I build pragmatic, self-hosted tools where systems engineering meets AI: deterministic MCP servers & agent skills, native Rust utilities for Windows, and 100% local Vulkan/GGUF pipelines with no cloud lock-in.
+<p align="center">
+<a href="https://github.com/laurentvv/robigus"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-robigus-dark.svg"><img src="assets/card-robigus-light.svg" width="408" alt="Robigus: Rust LLM engine with its own Vulkan shaders. Runs models larger than your GPU's memory, such as a 33 GiB model on a 16 GB Radeon."></picture></a>
+<a href="https://github.com/laurentvv/rust-harness"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-rust-harness-dark.svg"><img src="assets/card-rust-harness-light.svg" width="408" alt="rust-harness: coding agent that works entirely on your PC, on top of llama.cpp. Rewind files, chat, or both."></picture></a>
+<a href="https://github.com/laurentvv/rust-firewall"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-rust-firewall-dark.svg"><img src="assets/card-rust-firewall-light.svg" width="408" alt="rust-firewall: per-application firewall for Windows. No app gets online until you allow it."></picture></a>
+<a href="https://github.com/laurentvv/RepoCrate"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-repocrate-dark.svg"><img src="assets/card-repocrate-light.svg" width="408" alt="RepoCrate: pick the files, see the token count, and paste clean context into any LLM or coding agent."></picture></a>
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/focus-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/focus-light.svg" />
-  <img alt="Three engineering focus pillars: AI Ops and MCP, Native Rust Systems, Local AI on Vulkan and GGUF" src="assets/focus-dark.svg" width="100%" />
-</picture>
+## Agent tooling
 
----
-
-### AI Ops, MCP & Agent Tooling
-
-Tools that ground AI coding agents in deterministic verification, live web/doc context, and safe execution boundaries.
-
-| Project | Focus | Stack |
-| :--- | :--- | :--- |
-| [**crawl4ai-mcp-llm**](https://github.com/laurentvv/crawl4ai-mcp-llm) ([docs](https://crawl4ai-mcp-llm-doc.vercel.app)) | MCP server integrating Crawl4AI web crawling directly with AI assistants. | `Python` `MCP` `Crawl4AI` |
-| [**sandbox-win-mcp**](https://github.com/laurentvv/sandbox-win-mcp) | Hardened Windows Sandbox automation for AI agents: 34 MCP tools, UIA-first input engine, in-place guest reboot, and CDP browser control. | `JavaScript` `MCP` `Windows Sandbox` |
-| [**md-doc-search**](https://github.com/laurentvv/md-doc-search) | Offline full-text search over version-pinned Markdown docs — single Rust binary with IDF ranking and token-budgeted output (~40 ms on 11 MB corpora). | `Rust` `CLI` `Full-Text Search` |
-| [**python-health-audit**](https://github.com/laurentvv/python-health-audit) | Read-only static audit Agent Skill (`Ruff` + `Vulture` + `Radon` + `Pylint` via `uvx`) emitting a deterministic A–F grade and 3-item action plan. | `Python` `uvx` `Agent Skill` |
-| [**NexusAI-Client**](https://github.com/laurentvv/NexusAI-Client) ([docs](https://nexus-ai-client-doc.vercel.app)) | Ultra-lightweight asynchronous Python gateway unifying calls across multiple AI providers. | `Python` `AsyncIO` `uv` |
-| [**graph-orchestrator-smolagents**](https://github.com/laurentvv/graph-orchestrator-smolagents) | Deterministic multi-agent graph pattern: parallel fan-out workers, Pydantic data contracts, contradictory judge node, and Python-controlled routing. | `Python` `smolagents` `Pydantic` |
-
----
-
-### Native Rust Systems & Ops Tools (Windows)
-
-Fast, memory-safe, zero-bloat desktop and CLI replacements for everyday sysadmin and workstation workflows.
-
-| Project | Focus | Stack |
-| :--- | :--- | :--- |
-| [**cuty-ssh**](https://github.com/laurentvv/cuty-ssh) | Native Windows SSH2, SFTP, Telnet, Raw TCP & ConPTY connection manager with PuTTY `.ppk` v2/v3, Pageant, Bastion (`-J`), 1-click `ssh-copy-id`, and DPAPI vault. | `Rust` `egui` `SSH2` `DPAPI` |
-| [**rust-backup**](https://github.com/laurentvv/rust-backup) | Encrypted, deduplicated backups to USB or SFTP with both a native desktop GUI and CLI. | `Rust` `GPUI` `AES-256-GCM` `FastCDC` `BLAKE3` |
-| [**RustPass**](https://github.com/laurentvv/RustPass) | Memory-safe password manager (desktop GUI, scriptable CLI, browser proxy) supporting KDBX 4.1/3.1, Argon2id, ChaCha20, and live TOTP. | `Rust` `KDBX` `Argon2id` `TOTP` |
-| [**strata**](https://github.com/laurentvv/strata) | Fast Windows disk space analyzer with live treemap, scan history, and clean-up tools. | `Rust` `Windows` |
-| [**rust-note**](https://github.com/laurentvv/rust-note) | Native Notepad++-style code & text editor with tabs, syntax highlighting, regex find/replace, encodings, and function list. | `Rust` `egui` |
-
----
-
-### Local AI — Vulkan & GGUF (No Cloud, No CUDA)
-
-Reproducible local inference, media pipelines, and measured engine skills running entirely on-premise.
-
-| Project | Focus | Stack |
-| :--- | :--- | :--- |
-| [**generator-assets**](https://github.com/laurentvv/generator-assets) | Headless modular local AI pipeline: 2D/3D Godot & Blender assets (Flux.1, SDXL, ESRGAN), 4K AI video (Wan 2.1/2.2, LTX-2.5), and AI music loops — 100% Vulkan/GGUF. | `Python` `Vulkan` `GGUF` `Godot` `Blender` |
-| [**nextcloud-ai-auto-tag**](https://github.com/laurentvv/nextcloud-ai-auto-tag) | Auto-tags self-hosted Nextcloud photos & videos using a local vision model via `llama.cpp`; flags duplicates, blur, and screenshots — proposes, never deletes. | `Python` `llama.cpp` `Nextcloud` |
-| [**godot-skill-quality**](https://github.com/laurentvv/godot-skill-quality) | Measured Agent Skills (`SKILL.md`) for Godot 4 3D rendering: lighting, AgX, SSAO/SDFGI, fog, foliage & wind shaders, post FX, and GPU perf. | `GDScript` `Godot 4` `Agent Skills` |
-
----
-
-### Tech Stack
-
-| Domain | Technologies |
+| Project | What it does |
 | :--- | :--- |
-| **Infrastructure & Cloud** | Kubernetes, Docker, Ansible, Terraform, HAProxy, Self-hosted stacks |
-| **Systems & Networking** | Linux (AlmaLinux, Debian), Windows Server, SSH/SFTP, ConPTY, PowerShell |
-| **Languages & UI** | Rust (`egui`, `GPUI`), Python (`uv`, FastAPI, Pydantic), PowerShell, GDScript, C++ |
-| **AI & Local Inference** | MCP, Agent Skills, `llama.cpp`, Vulkan/GGUF, `smolagents`, Ollama, Local Vision & Media |
+| [**crawl4ai-mcp-llm**](https://github.com/laurentvv/crawl4ai-mcp-llm) | MCP server that lets an AI assistant crawl and read websites. [Docs](https://crawl4ai-mcp-llm-doc.vercel.app) |
+| [**sandbox-win-mcp**](https://github.com/laurentvv/sandbox-win-mcp) | Gives an agent a disposable Windows 11 machine to test in. |
+| [**md-doc-search**](https://github.com/laurentvv/md-doc-search) | Offline search over the exact docs version your code targets. |
+| [**web-search**](https://github.com/laurentvv/web-search) | One local API for web, GitHub and crates.io search. Works without API keys. |
+| [**docker-sandboxes-skill**](https://github.com/laurentvv/docker-sandboxes-skill) | Teaches a coding agent to run safely inside Docker Sandboxes microVMs. |
+| [**python-health-audit**](https://github.com/laurentvv/python-health-audit) | Read-only audit of a Python project, with an A–F grade. |
 
-### Engineering Principles
+## Windows tools
 
-- **Local-first & verifiable** — Self-hosted Vulkan/GGUF inference, offline version-pinned docs search, and deterministic validation contracts over blind prompting.
-- **Native speed for daily ops** — Single-binary Rust utilities for SSH, encrypted backups, password vaults, and disk analysis without Electron overhead.
-- **Automation as a multiplier** — Treating infrastructure, static audits, and asset pipelines as reproducible, versioned code.
+| Project | What it does |
+| :--- | :--- |
+| [**cuty-ssh**](https://github.com/laurentvv/cuty-ssh) | SSH, SFTP and Telnet manager with PuTTY keys and an encrypted vault. |
+| [**rust-backup**](https://github.com/laurentvv/rust-backup) | Encrypted, deduplicated backups to a USB disk or an SFTP server. |
+| [**RustPass**](https://github.com/laurentvv/RustPass) | KeePass (KDBX) password manager: desktop, CLI and browser. |
+| [**strata**](https://github.com/laurentvv/strata) | Disk space analyzer with a live treemap and a history of what grew. |
 
----
+## Local AI
 
-*Browse all public projects on [github.com/laurentvv](https://github.com/laurentvv?tab=repositories).*
+| Project | What it does |
+| :--- | :--- |
+| [**generator-assets**](https://github.com/laurentvv/generator-assets) | Generates images, 3D models, video and music on Vulkan GPUs. |
+| [**nextcloud-ai-auto-tag**](https://github.com/laurentvv/nextcloud-ai-auto-tag) | Tags Nextcloud photos and videos with a local vision model. |
+| [**godot-skill-quality**](https://github.com/laurentvv/godot-skill-quality) | Agent skills that make Godot 4 scenes look good, measured in-engine. |
+
+## Infrastructure
+
+Linux (AlmaLinux, Debian) and Windows Server, Kubernetes, Docker, Ansible, Terraform, HAProxy and PowerShell.
+Based in Grand Est, France.
+
+[See all repositories](https://github.com/laurentvv?tab=repositories)

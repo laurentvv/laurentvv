@@ -80,7 +80,7 @@ The dependency (`duckdb>=1.1.0`) is declared in the script (PEP 723): uv builds 
 ## §7 Project-specific
 
 ### Mission / scope
-Special GitHub profile repository (`laurentvv/laurentvv`) rendering the landing page of `https://github.com/laurentvv`. It showcases the three main open-source engineering pillars (**AI Ops / MCP & Agent Tooling**, **Native Rust Systems & Ops Tools**, and **Local AI on Vulkan/GGUF**) using self-contained light/dark SVG assets and concise Markdown tables. It does not host application code or CI workflows.
+Special GitHub profile repository (`laurentvv/laurentvv`) rendering the landing page of `https://github.com/laurentvv`. It features four flagship projects as illustrated cards, then a short selection per domain (**Agent tooling**, **Windows tools**, **Local AI**) in Markdown tables. The only code is the generator of its own SVG assets; it hosts no application code or CI workflows.
 
 ### Declared locations (deviations from the common block)
 - Ledger: `.agent/state.duckdb` via `.agents/skills/agent-state/scripts/state_agents.py` (default).
@@ -92,9 +92,12 @@ Special GitHub profile repository (`laurentvv/laurentvv`) rendering the landing 
 # state ledger (canon §2)
 uv run --no-project .agents/skills/agent-state/scripts/state_agents.py bootstrap
 
-# render SVGs locally for visual inspection (required after any SVG edit)
-for f in header-dark header-light focus-dark focus-light; do
-  rsvg-convert -w 1920 "assets/${f}.svg" -o "scratch/${f}.png"
+# rebuild every SVG in assets/ (never edit them by hand: their text is outlined)
+uv run --no-project scripts/build_assets.py
+
+# render SVGs locally for visual inspection (required after any rebuild)
+mkdir -p scratch && for f in assets/*.svg; do
+  rsvg-convert -z 2 "$f" -o "scratch/$(basename "$f" .svg).png"
 done
 ```
 
@@ -105,7 +108,11 @@ done
 - **Visual verification (§6)**: any edit to `assets/*.svg` must be rendered to PNG and visually inspected before closing.
 - **No GitHub Actions (§4)**: never add `.github/workflows/` to this repository.
 
+- **One colour per domain**: blue = agent tooling, amber = Windows tools, green = local AI, in the header rack and on the cards.
+
 ### Pitfalls & lessons (dated format)
+- **[2026-12-24] `<picture>` with mobile variants** — when a visitor forces a GitHub theme, GitHub's script makes every source of that theme match and the first one wins: list the desktop sources first (`min-width`), the mobile ones after.
+- **[2026-12-24] README column width** — the profile README column measured 831 px at a 1280 px viewport: two cards side by side must stay at 408 px or less each.
 - **[2026-11-25] Third-party profile stats card outage** — `ghstats.dev` returned HTTP 500 and broke the profile README; replaced with local light/dark editorial SVGs checked into `assets/`.
 
 ### References
